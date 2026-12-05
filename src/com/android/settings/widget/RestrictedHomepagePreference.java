@@ -54,6 +54,22 @@ public class RestrictedHomepagePreference extends RestrictedTopLevelPreference i
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
         mHelper.onBindViewHolder(holder);
+        // SomethingOS: no summary, so the shorter single-line height (see
+        // HomepagePreference)
+        holder.itemView.setMinimumHeight(Math.round(SOMETHINGOS_SINGLE_LINE_HEIGHT_DP
+                * getContext().getResources().getDisplayMetrics().density));
+    }
+
+    // SomethingOS: height of a main page row without a summary, as in NothingOS
+    private static final int SOMETHINGOS_SINGLE_LINE_HEIGHT_DP = 52;
+
+    /**
+     * SomethingOS: as in NothingOS, main page rows show no static summary (Modes and
+     * Wallpaper &amp; style use this class). See HomepagePreference.
+     */
+    @Override
+    public CharSequence getSummary() {
+        return null;
     }
 
     @Override
