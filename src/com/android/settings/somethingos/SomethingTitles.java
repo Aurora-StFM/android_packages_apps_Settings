@@ -36,11 +36,16 @@ public final class SomethingTitles {
         Settings.Secure.putInt(context.getContentResolver(), DOT_TITLES, enabled ? 1 : 0);
     }
 
+    /** The title font: the dot-matrix font or the serif. */
+    public static Typeface typeface(Context context) {
+        return Typeface.create(
+                isDotEnabled(context) ? DOT_FAMILY : SERIF_FAMILY, Typeface.NORMAL);
+    }
+
     /** Sets the title font, both expanded (large) and collapsed (in the top bar). */
     public static void applyTypeface(Context context, CollapsingToolbarLayout toolbar) {
         if (toolbar == null) return;
-        Typeface typeface = Typeface.create(
-                isDotEnabled(context) ? DOT_FAMILY : SERIF_FAMILY, Typeface.NORMAL);
+        Typeface typeface = typeface(context);
         toolbar.setExpandedTitleTypeface(typeface);
         toolbar.setCollapsedTitleTypeface(typeface);
     }
