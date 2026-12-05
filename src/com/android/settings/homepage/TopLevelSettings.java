@@ -44,6 +44,7 @@ import androidx.preference.PreferenceScreen;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.window.embedding.ActivityEmbeddingController;
 
+import com.android.settings.somethingos.SomethingHomepageSummaries;
 import com.android.settings.R;
 import com.android.settings.activityembedding.ActivityEmbeddingRulesController;
 import com.android.settings.activityembedding.ActivityEmbeddingUtils;
@@ -180,6 +181,13 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             mActivityEmbeddingController = ActivityEmbeddingController.getInstance(getActivity());
         }
         return mActivityEmbeddingController.isActivityEmbedded(getActivity());
+    }
+
+    // SomethingOS: live summaries (current network, connected device)
+    @Override
+    public void onResume() {
+        super.onResume();
+        SomethingHomepageSummaries.update(this);
     }
 
     @Override

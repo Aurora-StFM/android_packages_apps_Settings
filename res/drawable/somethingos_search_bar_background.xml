@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- SomethingOS: main page search bar in the card colour, as in NothingOS
+     (LineageOS's search_bar_selected_background uses SurfaceContainerLowest,
+     which is the page colour here). -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+        android:color="?android:attr/colorControlHighlight">
+    <item android:drawable="@color/settingslib_materialColorSurfaceBright"/>
+</ripple>

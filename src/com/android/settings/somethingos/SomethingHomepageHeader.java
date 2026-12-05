@@ -10,6 +10,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
+import android.os.UserHandle;
 import android.os.UserManager;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -21,6 +22,7 @@ import android.widget.TextView;
 import androidx.core.graphics.drawable.RoundedBitmapDrawable;
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory;
 
+import com.android.internal.util.UserIcons;
 import com.android.settings.R;
 
 import java.util.Locale;
@@ -49,6 +51,19 @@ public final class SomethingHomepageHeader {
         title.setText(SomethingTitles.format(activity, activity.getText(R.string.settings_label)));
     }
 
+    /** Whether {@code picture} is the default one Settings assigns (UserSettings). */
+    private static boolean isDefaultPicture(Activity activity, Bitmap picture) {
+        try {
+            Bitmap generated = UserIcons.convertToBitmapAtUserIconSize(activity.getResources(),
+                    UserIcons.getDefaultUserIcon(activity.getResources(),
+                            UserHandle.myUserId(), false));
+            return generated != null && generated.sameAs(picture);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Couldn't compare with the default picture", e);
+            return false;
+        }
+    }
+
     private static void bindAvatar(Activity activity) {
         View button = activity.findViewById(R.id.somethingos_homepage_avatar);
         ImageView image = activity.findViewById(R.id.somethingos_homepage_avatar_image);
@@ -63,6 +78,12 @@ public final class SomethingHomepageHeader {
             name = userManager.getUserName();
         } catch (RuntimeException e) {
             Log.w(TAG, "Couldn't read the user's picture or name", e);
+        }
+
+        // Settings stores a generated default picture for every user; show the
+        // initial instead of it, as NothingOS does.
+        if (picture != null && isDefaultPicture(activity, picture)) {
+            picture = null;
         }
 
         if (picture != null) {
