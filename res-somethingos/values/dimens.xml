@@ -9,4 +9,14 @@
          gives NothingOS's tighter layout: cards ~14dp from the edge (NothingOS
          12dp), text 28dp in (NothingOS 28dp). -->
     <dimen name="settingslib_expressive_space_small1">14dp</dimen>
+
+    <!-- SomethingOS: NothingOS's thin sliders (SettingsLib SliderPreference:
+         16dp track, 44x4dp bar thumb, gap around the thumb, tick marks). -->
+    <dimen name="settingslib_expressive_slider_track_height">2dp</dimen>
+    <dimen name="settingslib_expressive_slider_track_inside_corner_size">1dp</dimen>
+    <dimen name="settingslib_expressive_slider_track_stop_indicator_size">0dp</dimen>
+    <dimen name="settingslib_expressive_slider_thumb_width">12dp</dimen>
+    <dimen name="settingslib_expressive_slider_thumb_height">12dp</dimen>
+    <dimen name="settingslib_expressive_slider_thumb_track_gap_size">0dp</dimen>
+    <dimen name="settingslib_expressive_slider_tick_radius">0dp</dimen>
 </resources>
