@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+
+     Icon: Material Symbols "battery_horiz_050" (outlined), by Google, Apache License 2.0
+     (github.com/google/material-design-icons).
+-->
+<!-- SomethingOS: main Settings list icon, outlined and monochrome as in
+     NothingOS, in the same 40dp box as LineageOS's ic_homepage_* icons. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="@dimen/dashboard_tile_foreground_image_inset">
+    <vector
+        android:width="@dimen/dashboard_tile_foreground_image_size"
+        android:height="@dimen/dashboard_tile_foreground_image_size"
+        android:viewportWidth="960"
+        android:viewportHeight="960"
+        android:tint="@color/settingslib_materialColorOnSurface">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M200,680Q183,680 171.5,668.5Q160,657 160,640L160,560L80,560L80,400L160,400L160,320Q160,303 171.5,291.5Q183,280 200,280L840,280Q857,280 868.5,291.5Q880,303 880,320L880,640Q880,657 868.5,668.5Q857,680 840,680L200,680ZM240,600L520,600L520,360L240,360L240,600Z" />
+    </vector>
+</inset>

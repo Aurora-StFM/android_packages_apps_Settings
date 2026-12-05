@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+
+     Icon: Material Symbols "emergency" (outlined), by Google, Apache License 2.0
+     (github.com/google/material-design-icons).
+-->
+<!-- SomethingOS: main Settings list icon, outlined and monochrome as in
+     NothingOS, in the same 40dp box as LineageOS's ic_homepage_* icons. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="@dimen/dashboard_tile_foreground_image_inset">
+    <vector
+        android:width="@dimen/dashboard_tile_foreground_image_size"
+        android:height="@dimen/dashboard_tile_foreground_image_size"
+        android:viewportWidth="960"
+        android:viewportHeight="960"
+        android:tint="@color/settingslib_materialColorOnSurface">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M410,840L410,602L204,721L134,600L340,480L134,361L204,240L410,359L410,120L550,120L550,359L756,240L826,361L620,480L826,600L756,721L550,602L550,840L410,840Z" />
+    </vector>
+</inset>

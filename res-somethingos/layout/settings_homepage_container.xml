@@ -7,7 +7,8 @@
      the top right, a large "Settings" title (serif or dot-matrix), then the
      search bar. Based on res/layout/settings_homepage_container.xml; keep the
      ids the code uses (app_bar_container, main_content, ...) in step with it.
-     The header scrolls away with the list and comes back on scrolling up. -->
+     The profile button and title scroll away with the list; the search bar
+     stays at the top. -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -54,22 +55,23 @@
         android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
         app:elevation="0dp"
         android:touchscreenBlocksFocus="false"
         android:keyboardNavigationCluster="false">
+
+        <!-- Profile button and title: scroll away with the list. The status
+             bar padding at the top is set by SomethingHomepageHeader. -->
         <LinearLayout
-            android:id="@+id/app_bar_container"
+            android:id="@+id/somethingos_homepage_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingTop="@dimen/search_bar_container_top_padding"
-            android:paddingBottom="16dp"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:background="?android:attr/colorBackground"
-            app:layout_scrollFlags="scroll|enterAlways">
+            app:layout_scrollFlags="scroll">
 
-            <!-- Profile button, top right -->
             <FrameLayout
                 android:id="@+id/somethingos_homepage_avatar"
                 android:layout_width="40dp"
@@ -105,7 +107,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:layout_marginBottom="32dp"
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp"
                 android:text="@string/settings_label"
@@ -113,6 +114,21 @@
                 android:textSize="34dp"
                 android:maxLines="2"
                 android:accessibilityHeading="true" />
+        </LinearLayout>
+
+        <!-- Search bar: stays at the top, as in NothingOS. The code pads this
+             container for the status bar (search_bar_container_top_padding +
+             status bar), which also spaces it from the title. -->
+        <LinearLayout
+            android:id="@+id/app_bar_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/search_bar_container_top_padding"
+            android:paddingBottom="16dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:background="?android:attr/colorBackground">
 
             <include layout="@layout/search_bar"/>
 

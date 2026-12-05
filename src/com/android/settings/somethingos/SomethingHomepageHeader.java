@@ -10,12 +10,14 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowInsets;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -40,8 +42,33 @@ public final class SomethingHomepageHeader {
 
     /** Fills in the title and profile button; call again when either may have changed. */
     public static void bind(Activity activity) {
+        bindHeader(activity);
         bindTitle(activity);
         bindAvatar(activity);
+    }
+
+    /**
+     * The header scrolls away above the search bar, so it needs its own room for the status
+     * bar, and the same background as the search bar's container (which differs in the
+     * two-pane layout on tablets).
+     */
+    private static void bindHeader(Activity activity) {
+        View header = activity.findViewById(R.id.somethingos_homepage_header);
+        View searchContainer = activity.findViewById(R.id.app_bar_container);
+        if (header == null) return;
+        if (searchContainer != null
+                && searchContainer.getBackground() instanceof ColorDrawable) {
+            header.setBackgroundColor(
+                    ((ColorDrawable) searchContainer.getBackground()).getColor());
+        }
+        header.post(() -> {
+            WindowInsets insets = header.getRootWindowInsets();
+            if (insets == null) return;
+            int top = insets.getInsets(WindowInsets.Type.statusBars()
+                    | WindowInsets.Type.displayCutout()).top;
+            header.setPadding(header.getPaddingLeft(), top, header.getPaddingRight(),
+                    header.getPaddingBottom());
+        });
     }
 
     private static void bindTitle(Activity activity) {

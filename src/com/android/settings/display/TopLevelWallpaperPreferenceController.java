@@ -69,8 +69,9 @@ public class TopLevelWallpaperPreferenceController extends BasePreferenceControl
     }
 
     public String getTitle() {
-        return mContext.getString(areStylesAvailable()
-                ? R.string.style_and_wallpaper_settings_title : R.string.wallpaper_settings_title);
+        // SomethingOS: called Customisation on the main page, as in NothingOS
+        // (was style_and_wallpaper_settings_title / wallpaper_settings_title)
+        return mContext.getString(R.string.somethingos_customisation_title);
     }
 
     public ComponentName getComponentName() {

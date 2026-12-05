@@ -20,4 +20,8 @@
     <string name="somethingos_dot_title_title">Dot matrix title</string>
     <string name="somethingos_dot_title_summary">Use the dot-matrix font for Settings titles</string>
     <string name="somethingos_experimental_features_footer">Experimental features are still being worked on. Try them early and see what\'s coming, but expect the odd rough edge: they may change, or not make it into a release.</string>
+
+    <!-- Main Settings list, as in NothingOS -->
+    <string name="menu_key_somethingos_lock_screen" translatable="false">top_level_somethingos_lock_screen</string>
+    <string name="somethingos_customisation_title">Customisation</string>
 </resources>
