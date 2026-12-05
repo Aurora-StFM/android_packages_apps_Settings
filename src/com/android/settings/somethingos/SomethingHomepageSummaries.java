@@ -20,6 +20,7 @@ import android.util.Log;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
+import com.android.settings.R;
 import com.android.settings.widget.HomepagePreference;
 
 import java.util.Set;
@@ -27,7 +28,7 @@ import java.util.Set;
 /**
  * Live summaries on the main Settings page, as in NothingOS: the current network under
  * Network & internet, and the connected Bluetooth device (with its battery) under Connected
- * devices. Every other row has no summary (see HomepagePreference). Updated when the page
+ * devices, or "Bluetooth, pairing" when none is connected. Every other row has no summary (see HomepagePreference). Updated when the page
  * is shown.
  */
 public final class SomethingHomepageSummaries {
@@ -46,7 +47,9 @@ public final class SomethingHomepageSummaries {
         Context context = fragment.getContext();
         if (context == null) return;
         set(fragment, KEY_NETWORK, networkSummary(context));
-        set(fragment, KEY_CONNECTED_DEVICES, connectedDeviceSummary(context));
+        CharSequence device = connectedDeviceSummary(context);
+        set(fragment, KEY_CONNECTED_DEVICES, device != null ? device
+                : context.getText(R.string.connected_devices_dashboard_default_summary));
     }
 
     private static void set(PreferenceFragmentCompat fragment, String key, CharSequence summary) {
